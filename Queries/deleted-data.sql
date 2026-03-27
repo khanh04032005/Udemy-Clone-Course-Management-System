@@ -1,0 +1,45 @@
+USE ElearningDB;
+GO
+
+EXEC sp_msforeachtable "ALTER TABLE ? NOCHECK CONSTRAINT all";
+GO
+
+DELETE FROM Reply;
+DELETE FROM Post;
+DELETE FROM [Join];
+DELETE FROM Forum;
+DELETE FROM Certificate;
+DELETE FROM TakeQuiz;
+DELETE FROM QuizQuestion;
+DELETE FROM Quiz;
+DELETE FROM TakeTest;
+DELETE FROM TestQuestion;
+DELETE FROM Test;
+DELETE FROM [Option];
+DELETE FROM Question;
+DELETE FROM MaterialLink;
+DELETE FROM Lesson;
+DELETE FROM Section;
+DELETE FROM Prerequisite;
+DELETE FROM Category;
+DELETE FROM Enrollment;
+DELETE FROM Course;
+DELETE FROM InstructorCertificate;
+DELETE FROM Student;
+DELETE FROM Instructor;
+DELETE FROM [User];
+GO
+
+EXEC sp_msforeachtable "ALTER TABLE ? WITH CHECK CHECK CONSTRAINT all";
+GO
+
+DBCC CHECKIDENT ('[User]', RESEED, 0);
+DBCC CHECKIDENT ('Course', RESEED, 0);
+DBCC CHECKIDENT ('Question', RESEED, 0);
+DBCC CHECKIDENT ('Test', RESEED, 0);
+DBCC CHECKIDENT ('Quiz', RESEED, 0);
+DBCC CHECKIDENT ('[Option]', RESEED, 0);
+DBCC CHECKIDENT ('Certificate', RESEED, 0);
+DBCC CHECKIDENT ('Forum', RESEED, 0);
+DBCC CHECKIDENT ('Post', RESEED, 0);
+DBCC CHECKIDENT ('Reply', RESEED, 0);
